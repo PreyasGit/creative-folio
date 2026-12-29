@@ -1,0 +1,292 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c-canvas: 246 241 231; /* #F6F1E7 warm ivory */
+  --c-card: 252 250 245; /* #FCFAF5 bright polaroid paper */
+  --c-alt: 237 230 216; /* #EDE6D8 warm cream band */
+  --c-fg: 34 33 29; /* #22211D deep ink */
+  --c-fg-body: 62 58 52; /* #3E3A34 readable copy */
+  --c-fg-muted: 100 94 84; /* #645E54 warm stone */
+  --c-accent: 154 78 55; /* #9A4E37 terracotta */
+
+  --ivory: #f6f1e7;
+  --charcoal: #181816;
+  --line: rgba(34, 33, 29, 0.14);
+  --line-dark: rgba(246, 241, 231, 0.14);
+  --gold: #b08d32;
+}
+
+html.dark {
+  --c-canvas: 20 20 18; /* #141412 deep matte charcoal */
+  --c-card: 30 29 26; /* #1E1D1A elevated dark polaroid */
+  --c-alt: 26 25 22; /* #1A1916 subtle dark alternating band */
+  --c-fg: 244 239 229; /* #F4EFE5 warm ivory text */
+  --c-fg-body: 214 207 194; /* #D6CFC2 soft readable text */
+  --c-fg-muted: 176 168 154; /* #B0A89A stone muted */
+  --c-accent: 208 174 76; /* #D0AE4C antique gold */
+
+  --line: rgba(244, 239, 229, 0.14);
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: rgb(var(--c-canvas));
+  color: rgb(var(--c-fg));
+  overflow-x: clip;
+}
+
+body {
+  background-color: rgb(var(--c-canvas));
+  color: rgb(var(--c-fg));
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  position: relative;
+  transition: background-color 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Coordinated light/dark color transitions (keeps transform/opacity free for Framer Motion) */
+section,
+header,
+footer,
+form,
+input,
+select,
+textarea {
+  transition-property: color, background-color, border-color;
+  transition-duration: 0.35s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tactile warm paper grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.026;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+::selection {
+  background-color: rgba(176, 141, 50, 0.28);
+  color: rgb(var(--c-fg));
+}
+
+.hairline-t {
+  border-top: 1px solid var(--line);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--line);
+}
+
+.hairline-dark-t {
+  border-top: 1px solid var(--line-dark);
+}
+
+.hairline-dark-b {
+  border-bottom: 1px solid var(--line-dark);
+}
+
+/* Polaroid card surface */
+.polaroid {
+  border-radius: 1rem;
+  border: 1px solid var(--line);
+  background-color: rgb(var(--c-card));
+  padding: 0.75rem 0.75rem 1.35rem 0.75rem;
+  box-shadow: 0 14px 32px -22px rgba(24, 24, 22, 0.22);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+html.dark .polaroid {
+  box-shadow: 0 16px 36px -22px rgba(0, 0, 0, 0.55);
+}
+
+.polaroid:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 44px -22px rgba(24, 24, 22, 0.3);
+}
+
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Consistent editorial typographic hierarchy (Gloock + Sora) */
+@layer components {
+  .type-eyebrow {
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .type-hero {
+    font-family: var(--font-display), Georgia, serif;
+    font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+
+  .type-page-title {
+    font-family: var(--font-display), Georgia, serif;
+    font-size: clamp(2.3rem, 4.8vw, 4rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .type-section-title {
+    font-family: var(--font-display), Georgia, serif;
+    font-size: clamp(1.9rem, 3.4vw, 2.85rem);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+  }
+
+  .type-card-title {
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-size: clamp(1.18rem, 1.5vw, 1.38rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.018em;
+  }
+
+  .type-lead {
+    font-family: var(--font-display), Georgia, serif;
+    font-size: clamp(1.3rem, 2vw, 1.65rem);
+    font-weight: 400;
+    line-height: 1.35;
+  }
+
+  .type-body {
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-size: 0.94rem;
+    font-weight: 400;
+    line-height: 1.72;
+  }
+
+  .type-meta {
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--charcoal);
+  color: var(--ivory);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  border-radius: 0.5rem;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Editorial prose rhythm for /notes/[slug] (Gloock headings + Sora body) */
+.essay-prose p {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: clamp(1rem, 1.1vw, 1.08rem);
+  line-height: 1.8;
+  color: rgb(var(--c-fg-body));
+  margin-bottom: 1.45rem;
+}
+
+.essay-prose h2 {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: rgb(var(--c-fg));
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
+}
+
+.essay-prose blockquote {
+  border-left: 3px solid var(--gold);
+  padding-left: 1.4rem;
+  margin: 2.25rem 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.28rem, 1.75vw, 1.55rem);
+  line-height: 1.42;
+  color: rgb(var(--c-fg));
+}
+
+.essay-prose ul {
+  margin: 1.25rem 0 1.75rem 1.25rem;
+  list-style: disc;
+}
+
+.essay-prose li {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: clamp(0.98rem, 1.05vw, 1.05rem);
+  line-height: 1.72;
+  color: rgb(var(--c-fg-body));
+  margin-bottom: 0.65rem;
+}
+
+.essay-prose strong {
+  font-weight: 600;
+  color: rgb(var(--c-fg));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
