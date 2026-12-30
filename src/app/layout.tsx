@@ -1,21 +1,13 @@
 import type { Metadata } from "next";
-import { Gloock, Sora, Noto_Sans_Gujarati } from "next/font/google";
+import { Manrope, Noto_Sans_Gujarati } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { siteConfig } from "@/content/site";
 
-const gloock = Gloock({
+const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const sora = Sora({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
+  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -97,7 +89,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${gloock.variable} ${sora.variable} ${notoSansGujarati.variable}`}
+      className={`${manrope.variable} ${notoSansGujarati.variable}`}
     >
       <body className="min-h-screen bg-canvas text-fg antialiased">
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

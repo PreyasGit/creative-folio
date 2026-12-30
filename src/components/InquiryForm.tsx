@@ -71,13 +71,11 @@ ${message || ""}`;
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-ivory/15 bg-charcoal-soft p-7 sm:p-10"
+      className="rounded-2xl border border-fg/15 bg-card p-7 sm:p-10"
     >
-      <div className="border-b border-ivory/12 pb-5">
-        <p className="type-eyebrow text-gold">
-          Project or Role Brief
-        </p>
-        <h2 className="type-card-title mt-1.5 text-ivory">
+      <div className="border-b border-fg/12 pb-5">
+        <p className="type-eyebrow text-accent">Project or Role Brief</p>
+        <h2 className="type-card-title mt-1.5 text-fg">
           Tell me what you&apos;re working on
         </h2>
       </div>
@@ -87,7 +85,7 @@ ${message || ""}`;
           <div>
             <label
               htmlFor="inq-name"
-              className="block text-[0.68rem] font-medium uppercase tracking-[0.16em] text-stone"
+              className="block text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-fg-muted"
             >
               Your name *
             </label>
@@ -98,13 +96,13 @@ ${message || ""}`;
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Ananya Shah"
-              className="mt-2 w-full border-b border-ivory/25 bg-transparent py-2.5 text-sm text-ivory placeholder:text-stone/40 focus:border-gold focus:outline-none"
+              className="mt-2 w-full border-b border-fg/20 bg-transparent py-2.5 text-sm text-fg placeholder:text-fg-muted/50 focus:border-accent focus:outline-none"
             />
           </div>
           <div>
             <label
               htmlFor="inq-email"
-              className="block text-[0.68rem] font-medium uppercase tracking-[0.16em] text-stone"
+              className="block text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-fg-muted"
             >
               Email address *
             </label>
@@ -115,7 +113,7 @@ ${message || ""}`;
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@studio.com"
-              className="mt-2 w-full border-b border-ivory/25 bg-transparent py-2.5 text-sm text-ivory placeholder:text-stone/40 focus:border-gold focus:outline-none"
+              className="mt-2 w-full border-b border-fg/20 bg-transparent py-2.5 text-sm text-fg placeholder:text-fg-muted/50 focus:border-accent focus:outline-none"
             />
           </div>
         </div>
@@ -124,7 +122,7 @@ ${message || ""}`;
           <div>
             <label
               htmlFor="inq-org"
-              className="block text-[0.68rem] font-medium uppercase tracking-[0.16em] text-stone"
+              className="block text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-fg-muted"
             >
               Brand or company
             </label>
@@ -134,13 +132,13 @@ ${message || ""}`;
               value={organization}
               onChange={(e) => setOrganization(e.target.value)}
               placeholder="Optional"
-              className="mt-2 w-full border-b border-ivory/25 bg-transparent py-2.5 text-sm text-ivory placeholder:text-stone/40 focus:border-gold focus:outline-none"
+              className="mt-2 w-full border-b border-fg/20 bg-transparent py-2.5 text-sm text-fg placeholder:text-fg-muted/50 focus:border-accent focus:outline-none"
             />
           </div>
           <div>
             <label
               htmlFor="inq-timeline"
-              className="block text-[0.68rem] font-medium uppercase tracking-[0.16em] text-stone"
+              className="block text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-fg-muted"
             >
               Timeline
             </label>
@@ -148,10 +146,10 @@ ${message || ""}`;
               id="inq-timeline"
               value={timeline}
               onChange={(e) => setTimeline(e.target.value)}
-              className="mt-2 w-full border-b border-ivory/25 bg-transparent py-2.5 text-sm text-ivory focus:border-gold focus:outline-none"
+              className="mt-2 w-full border-b border-fg/20 bg-transparent py-2.5 text-sm text-fg focus:border-accent focus:outline-none"
             >
               {timelines.map((t) => (
-                <option key={t} value={t} className="bg-charcoal text-ivory">
+                <option key={t} value={t} className="bg-card text-fg">
                   {t}
                 </option>
               ))}
@@ -160,8 +158,8 @@ ${message || ""}`;
         </div>
 
         <fieldset>
-          <legend className="text-[0.68rem] font-medium uppercase tracking-[0.16em] text-stone">
-            Areas involved (select one or more)
+          <legend className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-fg-muted">
+            Areas involved
           </legend>
           <div className="mt-3 flex flex-wrap gap-2">
             {scopes.map((item) => {
@@ -172,10 +170,10 @@ ${message || ""}`;
                   type="button"
                   onClick={() => toggleScope(item)}
                   aria-pressed={active}
-                  className={`rounded-full border px-3.5 py-1.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold ${
+                  className={`rounded-full border px-3.5 py-1.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent ${
                     active
-                      ? "border-ivory bg-ivory text-charcoal font-medium"
-                      : "border-ivory/20 bg-transparent text-stone hover:border-ivory/55 hover:text-ivory"
+                      ? "border-fg bg-fg font-medium text-canvas"
+                      : "border-fg/20 bg-transparent text-fg-muted hover:border-fg/50 hover:text-fg"
                   }`}
                 >
                   {item}
@@ -188,7 +186,7 @@ ${message || ""}`;
         <div>
           <label
             htmlFor="inq-message"
-            className="block text-[0.68rem] font-medium uppercase tracking-[0.16em] text-stone"
+            className="block text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-fg-muted"
           >
             Short note *
           </label>
@@ -198,15 +196,15 @@ ${message || ""}`;
             rows={4}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="Share a quick outline of the project, role, or problem you want help untangling."
-            className="mt-2 w-full resize-y border-b border-ivory/25 bg-transparent py-2.5 text-sm leading-relaxed text-ivory placeholder:text-stone/40 focus:border-gold focus:outline-none"
+            placeholder="Share a quick outline of the project, role, or idea."
+            className="mt-2 w-full resize-y border-b border-fg/20 bg-transparent py-2.5 text-sm leading-relaxed text-fg placeholder:text-fg-muted/50 focus:border-accent focus:outline-none"
           />
         </div>
 
         <div className="flex flex-wrap items-center gap-3 pt-2">
           <button
             type="submit"
-            className="inline-flex items-center rounded-full bg-ivory px-7 py-3 text-xs font-medium uppercase tracking-[0.14em] text-charcoal transition-colors hover:bg-gold"
+            className="inline-flex items-center rounded-full bg-accent px-7 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-ivory transition-opacity hover:opacity-90 dark:text-charcoal"
           >
             Send via email
           </button>
@@ -214,11 +212,11 @@ ${message || ""}`;
           <button
             type="button"
             onClick={handleCopySummary}
-            className="inline-flex items-center gap-2 rounded-full border border-ivory/25 px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-ivory transition-colors hover:border-ivory"
+            className="inline-flex items-center gap-2 rounded-full border border-fg/20 px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-fg transition-colors hover:border-fg"
           >
             {copiedSummary ? (
               <>
-                <Check className="h-3.5 w-3.5 text-gold" />
+                <Check className="h-3.5 w-3.5 text-accent" />
                 Brief copied
               </>
             ) : (
@@ -231,7 +229,7 @@ ${message || ""}`;
         </div>
 
         {sent && (
-          <p className="text-xs text-gold">
+          <p className="text-xs text-accent">
             Email draft opened in your mail client. If nothing opened, hit &ldquo;Copy brief&rdquo;
             and paste it directly to {siteConfig.email}.
           </p>

@@ -3,31 +3,35 @@
 @tailwind utilities;
 
 :root {
-  --c-canvas: 246 241 231; /* #F6F1E7 warm ivory */
-  --c-card: 252 250 245; /* #FCFAF5 bright polaroid paper */
-  --c-alt: 237 230 216; /* #EDE6D8 warm cream band */
-  --c-fg: 34 33 29; /* #22211D deep ink */
-  --c-fg-body: 62 58 52; /* #3E3A34 readable copy */
-  --c-fg-muted: 100 94 84; /* #645E54 warm stone */
-  --c-accent: 154 78 55; /* #9A4E37 terracotta */
+  --font-display: var(--font-manrope);
+  --font-sans: var(--font-manrope);
 
-  --ivory: #f6f1e7;
-  --charcoal: #181816;
-  --line: rgba(34, 33, 29, 0.14);
-  --line-dark: rgba(246, 241, 231, 0.14);
-  --gold: #b08d32;
+  /* T4 · Stone + F6 Charcoal & Editorial Crimson */
+  --c-canvas: 242 240 235; /* #F2F0EB warm stone */
+  --c-card: 252 251 250; /* #FCFBFA soft polaroid paper */
+  --c-alt: 230 226 218; /* #E6E2DA deeper stone band */
+  --c-fg: 30 27 24; /* #1E1B18 charcoal ink */
+  --c-fg-body: 68 62 56; /* #443E38 readable body */
+  --c-fg-muted: 111 102 94; /* #6F665E muted stone */
+  --c-accent: 200 45 42; /* #C82D2A editorial crimson */
+
+  --ivory: #f5f2ee;
+  --charcoal: #141210;
+  --line: rgba(30, 27, 24, 0.13);
+  --line-dark: rgba(245, 242, 238, 0.14);
+  --gold: #c82d2a;
 }
 
 html.dark {
-  --c-canvas: 20 20 18; /* #141412 deep matte charcoal */
-  --c-card: 30 29 26; /* #1E1D1A elevated dark polaroid */
-  --c-alt: 26 25 22; /* #1A1916 subtle dark alternating band */
-  --c-fg: 244 239 229; /* #F4EFE5 warm ivory text */
-  --c-fg-body: 214 207 194; /* #D6CFC2 soft readable text */
-  --c-fg-muted: 176 168 154; /* #B0A89A stone muted */
-  --c-accent: 208 174 76; /* #D0AE4C antique gold */
+  --c-canvas: 18 16 15; /* #12100F deep espresso */
+  --c-card: 28 25 23; /* #1C1917 elevated dark polaroid */
+  --c-alt: 23 20 18; /* #171412 subtle dark band */
+  --c-fg: 245 242 238; /* #F5F2EE warm white */
+  --c-fg-body: 207 199 190; /* #CFC7BE soft readable text */
+  --c-fg-muted: 161 150 142; /* #A1968E stone muted */
+  --c-accent: 240 104 90; /* #F0685A warm coral-red */
 
-  --line: rgba(244, 239, 229, 0.14);
+  --line: rgba(245, 242, 238, 0.13);
   color-scheme: dark;
 }
 
@@ -144,7 +148,7 @@ html.dark .polaroid {
   transform-origin: left;
 }
 
-/* Consistent editorial typographic hierarchy (Gloock + Sora) */
+/* Consistent editorial typographic hierarchy (Manrope — exact approved preview) */
 @layer components {
   .type-eyebrow {
     font-family: var(--font-sans), system-ui, sans-serif;
@@ -156,55 +160,56 @@ html.dark .polaroid {
   }
 
   .type-hero {
-    font-family: var(--font-display), Georgia, serif;
-    font-size: clamp(2.8rem, 6.2vw, 5.2rem);
-    font-weight: 400;
-    line-height: 1.02;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-size: clamp(2.4rem, 5.1vw, 4.1rem);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
   }
 
   .type-page-title {
-    font-family: var(--font-display), Georgia, serif;
-    font-size: clamp(2.3rem, 4.8vw, 4rem);
-    font-weight: 400;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-size: clamp(2.1rem, 4.1vw, 3.35rem);
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.032em;
   }
 
   .type-section-title {
-    font-family: var(--font-display), Georgia, serif;
-    font-size: clamp(1.9rem, 3.4vw, 2.85rem);
-    font-weight: 400;
-    line-height: 1.08;
-    letter-spacing: -0.015em;
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.028em;
   }
 
   .type-card-title {
     font-family: var(--font-sans), system-ui, sans-serif;
-    font-size: clamp(1.18rem, 1.5vw, 1.38rem);
+    font-size: clamp(1.16rem, 1.45vw, 1.35rem);
     font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: -0.018em;
+    line-height: 1.28;
+    letter-spacing: -0.015em;
   }
 
   .type-lead {
-    font-family: var(--font-display), Georgia, serif;
-    font-size: clamp(1.3rem, 2vw, 1.65rem);
-    font-weight: 400;
-    line-height: 1.35;
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-size: clamp(1.2rem, 1.75vw, 1.48rem);
+    font-weight: 500;
+    line-height: 1.38;
+    letter-spacing: -0.02em;
   }
 
   .type-body {
     font-family: var(--font-sans), system-ui, sans-serif;
-    font-size: 0.94rem;
+    font-size: 0.96rem;
     font-weight: 400;
-    line-height: 1.72;
+    line-height: 1.7;
   }
 
   .type-meta {
     font-family: var(--font-sans), system-ui, sans-serif;
-    font-size: 0.7rem;
-    font-weight: 500;
+    font-size: 0.68rem;
+    font-weight: 600;
     line-height: 1.45;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -238,11 +243,11 @@ html.dark .polaroid {
 }
 
 .essay-prose h2 {
-  font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(1.5rem, 2.2vw, 2rem);
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(1.4rem, 2vw, 1.85rem);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.025em;
   color: rgb(var(--c-fg));
   margin-top: 2.75rem;
   margin-bottom: 1rem;
@@ -252,9 +257,11 @@ html.dark .polaroid {
   border-left: 3px solid var(--gold);
   padding-left: 1.4rem;
   margin: 2.25rem 0;
-  font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(1.28rem, 1.75vw, 1.55rem);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+  font-weight: 500;
   line-height: 1.42;
+  letter-spacing: -0.02em;
   color: rgb(var(--c-fg));
 }
 

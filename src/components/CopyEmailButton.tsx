@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { siteConfig } from "@/content/site";
 
-export function CopyEmailButton({ dark = false }: { dark?: boolean }) {
+export function CopyEmailButton() {
   const [copied, setCopied] = useState(false);
 
   async function copy() {
@@ -21,27 +21,19 @@ export function CopyEmailButton({ dark = false }: { dark?: boolean }) {
     <div className="mt-2 flex flex-wrap items-center gap-3">
       <a
         href={`mailto:${siteConfig.email}`}
-        className={`inline-flex items-center border-b pb-0.5 font-serif text-2xl transition-colors sm:text-[1.75rem] ${
-          dark
-            ? "border-gold text-ivory hover:text-gold"
-            : "border-ink text-ink hover:border-terracotta hover:text-terracotta"
-        }`}
+        className="inline-flex items-center border-b border-fg pb-0.5 font-display text-2xl text-fg transition-colors hover:border-accent hover:text-accent sm:text-[1.75rem]"
       >
         {siteConfig.email}
       </a>
       <button
         type="button"
         onClick={copy}
-        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[0.68rem] uppercase tracking-[0.14em] transition-colors ${
-          dark
-            ? "border-ivory/25 text-stone hover:border-ivory hover:text-ivory"
-            : "border-ink/20 text-muted hover:border-ink hover:text-ink"
-        }`}
+        className="inline-flex items-center gap-1.5 rounded-full border border-fg/20 px-3 py-1 text-[0.68rem] font-medium uppercase tracking-[0.14em] text-fg-muted transition-colors hover:border-fg hover:text-fg"
         aria-label="Copy email address"
       >
         {copied ? (
           <>
-            <Check className={`h-3 w-3 ${dark ? "text-gold" : "text-olive"}`} />
+            <Check className="h-3 w-3 text-accent" />
             Copied
           </>
         ) : (

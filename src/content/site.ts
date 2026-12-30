@@ -29,7 +29,7 @@ export const siteConfig = {
     headline: "Thinking clearly.",
     headlineItalic: "Making things worth pausing for.",
     subcopy:
-      "I work across the full creative arc — turning half-formed ideas into sharp positioning, written narratives, visual systems, edited films, and the digital spaces that hold them together.",
+      "I think through the idea, write the story, design how it looks, and cut the video. From rough notes to finished work, I like making things that feel considered and actually stay with people.",
   },
   disciplines: [
     "Creative Strategy",

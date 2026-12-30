@@ -39,7 +39,7 @@ export default async function CaseStudyPage({
 
   return (
     <article>
-      <ReadingProgress color={project.accent} />
+      <ReadingProgress />
 
       {/* Hero Header */}
       <header className="bg-canvas pb-14 pt-10 sm:pb-20 sm:pt-14">
@@ -148,7 +148,7 @@ export default async function CaseStudyPage({
                   <div className="lg:col-span-3">
                     <p
                       className={`font-display text-5xl leading-none sm:text-6xl ${
-                        isDark ? "text-gold-bright" : "text-fg/20"
+                        isDark ? "text-[#F0685A]" : "text-fg/20"
                       }`}
                     >
                       {chapter.number}
@@ -183,12 +183,12 @@ export default async function CaseStudyPage({
                     {chapter.callout && (
                       <blockquote
                         className={`mt-9 max-w-2xl rounded-r-xl border-l-2 pl-6 py-2 ${
-                          isDark ? "border-gold-bright" : "border-accent"
+                          isDark ? "border-[#F0685A]" : "border-accent"
                         }`}
                       >
                         <p
                           className={`text-[0.68rem] uppercase tracking-[0.2em] ${
-                            isDark ? "text-gold-bright" : "text-accent"
+                            isDark ? "text-[#F0685A]" : "text-accent"
                           }`}
                         >
                           {chapter.callout.label}
@@ -212,7 +212,7 @@ export default async function CaseStudyPage({
                           >
                             <span
                               className={`mt-0.5 text-xs font-semibold ${
-                                isDark ? "text-gold-bright" : "text-accent"
+                                isDark ? "text-[#F0685A]" : "text-accent"
                               }`}
                             >
                               {String(i + 1).padStart(2, "0")}
@@ -236,7 +236,7 @@ export default async function CaseStudyPage({
                           >
                             <p
                               className={`text-[0.68rem] font-semibold uppercase tracking-[0.2em] ${
-                                isDark ? "text-gold-bright" : "text-accent"
+                                isDark ? "text-[#F0685A]" : "text-accent"
                               }`}
                             >
                               {item.label}
@@ -293,7 +293,7 @@ export default async function CaseStudyPage({
                           >
                             <p
                               className={`text-[0.66rem] font-semibold uppercase tracking-[0.2em] ${
-                                isDark ? "text-gold-bright" : "text-accent"
+                                isDark ? "text-[#F0685A]" : "text-accent"
                               }`}
                             >
                               {sample.type}
@@ -320,7 +320,7 @@ export default async function CaseStudyPage({
                             key={stage.step}
                             className="grid gap-3 rounded-2xl border border-fg/12 bg-card p-5 sm:grid-cols-12 sm:items-baseline"
                           >
-                            <span className="text-xs font-semibold text-olive sm:col-span-1">
+                            <span className="text-xs font-semibold text-accent sm:col-span-1">
                               {stage.step}
                             </span>
                             <div className="sm:col-span-3">
@@ -356,7 +356,7 @@ export default async function CaseStudyPage({
                           >
                             <p
                               className={`font-display text-4xl font-normal leading-none ${
-                                isDark ? "text-gold-bright" : "text-fg"
+                                isDark ? "text-[#F0685A]" : "text-fg"
                               }`}
                             >
                               {m.value}

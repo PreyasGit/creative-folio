@@ -37,7 +37,7 @@ export default async function NoteDetailPage({
 
   return (
     <article className="bg-canvas pb-24 pt-12 sm:pt-16">
-      <ReadingProgress color="terracotta" />
+      <ReadingProgress />
 
       <div className="mx-auto max-w-reading px-6 sm:px-8">
         <Link

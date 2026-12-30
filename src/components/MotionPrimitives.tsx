@@ -51,7 +51,7 @@ export function HairlineRule({
   );
 }
 
-export function ReadingProgress({ color = "gold" }: { color?: "gold" | "terracotta" | "olive" }) {
+export function ReadingProgress() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 180,
@@ -59,18 +59,11 @@ export function ReadingProgress({ color = "gold" }: { color?: "gold" | "terracot
     restDelta: 0.001,
   });
 
-  const bgClass =
-    color === "terracotta"
-      ? "bg-terracotta"
-      : color === "olive"
-        ? "bg-olive"
-        : "bg-gold";
-
   return (
     <motion.div
       aria-hidden="true"
       style={{ scaleX, transformOrigin: "left" }}
-      className={`fixed left-0 right-0 top-0 z-50 h-[2px] ${bgClass}`}
+      className="fixed left-0 right-0 top-0 z-50 h-[2px] bg-accent"
     />
   );
 }

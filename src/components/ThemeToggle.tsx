@@ -30,7 +30,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       onClick={toggleTheme}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
       title={dark ? "Switch to light mode" : "Switch to dark mode"}
-      className={`relative inline-flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-current/20 transition-all duration-300 ease-editorial hover:scale-105 hover:bg-current/10 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold active:scale-95 ${className}`}
+      className={`relative inline-flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-current/20 transition-all duration-300 ease-editorial hover:scale-105 hover:bg-current/10 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent active:scale-95 ${className}`}
     >
       <AnimatePresence mode="wait" initial={false}>
         {mounted && dark ? (

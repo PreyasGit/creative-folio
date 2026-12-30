@@ -19,7 +19,8 @@ export default function NotesPage() {
             Notes &amp; Writing
           </p>
           <h1 className="type-page-title mt-4 max-w-3xl text-fg">
-            Thinking out loud on <span className="text-fg-muted">strategy, taste</span> &amp;
+            Thinking out loud on{" "}
+            <span className="text-accent">strategy, taste</span> &amp;
             creative work
           </h1>
           <p className="type-body mt-5 max-w-xl text-fg-muted">
